@@ -12,6 +12,7 @@ import {
   type Fetcher,
 } from '@valam/core';
 import { validateDescription, validateTitle } from '@valam/seo';
+import { plural } from './catalog';
 import type { Finding, HomepageSummary, LinkCheck } from './types';
 
 /** Never HEAD more than this many nav links per page. */
@@ -155,7 +156,7 @@ export function homepageFindings(summary: HomepageSummary, brand: BrandConfig): 
     findings.push({
       severity: 'error',
       check: 'broken-link',
-      message: `${broken.length} navigation links are broken`,
+      message: `${plural(broken.length, 'navigation link')} ${broken.length === 1 ? 'is' : 'are'} broken`,
       items: broken.map((l) => `${l.url} (${l.status ?? l.note ?? 'error'})`),
     });
   }

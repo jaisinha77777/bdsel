@@ -19,6 +19,11 @@ const LABEL: Record<UptimeStatus, string> = {
   robots_blocked: 'blocked by robots.txt',
 };
 
+/** Human-readable status, e.g. "HTTP error", "store unavailable". */
+export function statusText(status: UptimeStatus): string {
+  return LABEL[status];
+}
+
 export function isHealthy(result: UptimeResult): boolean {
   return result.status === 'up';
 }

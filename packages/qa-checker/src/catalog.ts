@@ -13,6 +13,11 @@ const ref = (p: { handle: string; title: string }): ProductRef => ({
   title: p.title,
 });
 
+/** "1 product" / "3 products". */
+export function plural(count: number, singular: string, pluralForm = `${singular}s`): string {
+  return `${count} ${count === 1 ? singular : pluralForm}`;
+}
+
 /** A variant is discounted when compare_at_price is set and higher than price. */
 export function isDiscounted(variant: { price: string; compare_at_price: string | null }): boolean {
   if (variant.compare_at_price === null || variant.compare_at_price === '') return false;
@@ -81,7 +86,7 @@ export function catalogFindings(summary: CatalogSummary): Finding[] {
     findings.push({
       severity: 'warning',
       check: 'sold-out',
-      message: `${summary.soldOut.length} of ${summary.productCount} products are sold out`,
+      message: `${summary.soldOut.length} of ${plural(summary.productCount, 'product')} ${summary.soldOut.length === 1 ? 'is' : 'are'} sold out`,
       items: handles(summary.soldOut),
     });
   }
@@ -89,7 +94,7 @@ export function catalogFindings(summary: CatalogSummary): Finding[] {
     findings.push({
       severity: 'warning',
       check: 'empty-collection',
-      message: `${summary.emptyCollections.length} collections have no products`,
+      message: `${plural(summary.emptyCollections.length, 'collection')} ${summary.emptyCollections.length === 1 ? 'has' : 'have'} no products`,
       items: handles(summary.emptyCollections),
     });
   }
@@ -97,7 +102,7 @@ export function catalogFindings(summary: CatalogSummary): Finding[] {
     findings.push({
       severity: 'error',
       check: 'no-images',
-      message: `${summary.noImages.length} products have no images`,
+      message: `${plural(summary.noImages.length, 'product')} ${summary.noImages.length === 1 ? 'has' : 'have'} no images`,
       items: handles(summary.noImages),
     });
   }
@@ -105,7 +110,7 @@ export function catalogFindings(summary: CatalogSummary): Finding[] {
     findings.push({
       severity: 'warning',
       check: 'missing-alt',
-      message: `${summary.missingAlt.length} products have images without alt text`,
+      message: `${plural(summary.missingAlt.length, 'product')} ${summary.missingAlt.length === 1 ? 'has' : 'have'} images without alt text`,
       items: handles(summary.missingAlt),
     });
   }
@@ -121,7 +126,7 @@ export function catalogFindings(summary: CatalogSummary): Finding[] {
     findings.push({
       severity: 'warning',
       check: 'permanent-discount',
-      message: `compare_at_price is set on ${(summary.discountedVariantRatio * 100).toFixed(0)}% of variants — looks like a permanent "sale" (consumer-law and trust risk)`,
+      message: `${(summary.discountedVariantRatio * 100).toFixed(0)}% of variants show a crossed-out "was" price (compare_at_price): a sale that never ends is a consumer-law and trust risk`,
     });
   }
   return findings;

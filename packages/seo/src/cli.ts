@@ -13,6 +13,7 @@ import {
   envNumber,
   envString,
   loadDotEnv,
+  paint,
   repoRoot,
 } from '@valam/core';
 import { auditBrandSeo } from './audit';
@@ -20,8 +21,10 @@ import { writeSeoBundle } from './generate-bundle';
 import type { SeoIssue } from './validate';
 
 function printIssues(issues: SeoIssue[]): void {
-  for (const i of issues)
-    console.log(`  ${i.severity === 'error' ? '✖' : '⚠'} [${i.code}] ${i.message}`);
+  for (const i of issues) {
+    const icon = i.severity === 'error' ? paint.red('✖') : paint.yellow('⚠');
+    console.log(`  ${icon} ${paint.grey(`[${i.code}]`)} ${i.message}`);
+  }
 }
 
 async function main(): Promise<void> {
@@ -62,7 +65,7 @@ async function main(): Promise<void> {
   for (const brand of brands) {
     const result = await auditBrandSeo(brand, fetcher);
     console.log(
-      `\n${brand.brandName} (${result.origin}) — ${result.errorCount} errors, ${result.warningCount} warnings`,
+      `\n${paint.bold(brand.brandName)} ${paint.grey(`(${result.origin})`)} — ${paint.red(`${result.errorCount} errors`)}, ${paint.yellow(`${result.warningCount} warnings`)}`,
     );
     if (result.homepage) {
       console.log(`  title: ${result.homepage.title ?? '(none)'}`);

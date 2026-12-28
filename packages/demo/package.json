@@ -1,0 +1,21 @@
+{
+  "name": "@valam/demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline, repeatable demo: runs the real tools against the bundled sample stores.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@valam/config": "workspace:*",
+    "@valam/core": "workspace:*",
+    "@valam/product-endpoints": "workspace:*",
+    "@valam/qa-checker": "workspace:*",
+    "@valam/theme-config": "workspace:*",
+    "@valam/uptime-monitor": "workspace:*"
+  }
+}

@@ -7,3 +7,4 @@ export * from './paths';
 export * from './rate-limiter';
 export * from './robots';
 export * from './shopify';
+export * from './terminal';

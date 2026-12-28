@@ -18,6 +18,7 @@ import {
   repoRoot,
 } from '@valam/core';
 import { checkAll } from './check';
+import { renderUptimeTable } from './console';
 import { buildSummary, buildWebhookPayload, isHealthy, postWebhook } from './summary';
 
 async function main(): Promise<void> {
@@ -46,7 +47,7 @@ async function main(): Promise<void> {
   });
   const date = istDate();
   const summary = buildSummary(results, date);
-  console.log(summary);
+  console.log(renderUptimeTable(results));
 
   const outDir = values.out ?? 'reports';
   await mkdir(outDir, { recursive: true });
