@@ -44,6 +44,27 @@ importers:
         specifier: ^6.1.13
         version: 6.1.13
 
+  packages/demo:
+    dependencies:
+      '@valam/config':
+        specifier: workspace:*
+        version: link:../../config
+      '@valam/core':
+        specifier: workspace:*
+        version: link:../core
+      '@valam/product-endpoints':
+        specifier: workspace:*
+        version: link:../product-endpoints
+      '@valam/qa-checker':
+        specifier: workspace:*
+        version: link:../qa-checker
+      '@valam/theme-config':
+        specifier: workspace:*
+        version: link:../theme-config
+      '@valam/uptime-monitor':
+        specifier: workspace:*
+        version: link:../uptime-monitor
+
   packages/product-endpoints:
     dependencies:
       '@valam/config':

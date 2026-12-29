@@ -9,6 +9,7 @@
     "node": ">=20.12"
   },
   "scripts": {
+    "demo": "tsx packages/demo/src/cli.ts",
     "theme:config": "tsx packages/theme-config/src/cli.ts",
     "seo:generate": "tsx packages/seo/src/cli.ts generate",
     "seo:audit": "tsx packages/seo/src/cli.ts audit",

@@ -40,6 +40,30 @@ cp .env.example .env      # then fill in MONITOR_WEBHOOK_URL etc.
 pnpm check                # typecheck + lint + prettier + tests
 ```
 
+## Demo (offline, repeatable)
+
+```bash
+npm run demo -- --open          # theme copy, QA table, uptime table, then opens the dashboard
+npm run demo -- --serve         # same, then serves the product API on the sample data
+```
+
+The demo runs the real code against the sample stores in `fixtures/`, through the same
+allowlist / robots.txt / rate-limit layer as a live run. It uses no network and gives the
+same result every time, so it is safe to present. Output goes to `reports/demo/`
+(`index.html` dashboard, Markdown and JSON reports, theme settings). Add `--fast` to skip
+the simulated network delay.
+
+Problems planted in the sample data, so there is always something to show:
+
+| Store             | Planted problem                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------- |
+| Shibori Indian    | broken menu link, product without images, image without alt text, sold-out product, empty collection |
+| Manpasand Fashion | "Shibori Indian" left in the footer, no meta description                                             |
+| Western Vastr     | every variant permanently "on sale", two different free-shipping amounts                             |
+| Cafora Chocolate  | `{PRODUCT}` / `{PRICE}` placeholders visible, two free-shipping amounts                              |
+| JoyFeel           | Shopify "store unavailable" page (uptime)                                                            |
+| uk.crzycozy.com   | HTTP 503 (uptime)                                                                                    |
+
 ## Commands
 
 Every tool takes `--brand <id>` (id, brand name or domain) or `--all`.
@@ -117,6 +141,7 @@ the payload carries both `text` and `content`). Optionally set a repository vari
 ├── .env.example
 ├── .github/workflows/{ci.yml,monitor.yml}
 ├── config/                 brands.ts (+ test)
+├── docs/                 dashboard.png (README screenshot)
 ├── fixtures/               shibori/, manpasand/, westernvastr/, cafora/ (JSON, HTML, robots, sitemaps)
 ├── packages/
 │   ├── core/               http, robots, rate-limiter, shopify, html, format, env, paths, testing
@@ -125,7 +150,8 @@ the payload carries both `text` and `content`). Optionally set a repository vari
 │   │   └── liquid/snippets/{seo-meta.liquid,product-schema.liquid}
 │   ├── qa-checker/         catalog, homepage, run, report, cli
 │   ├── uptime-monitor/     check, summary, cli
-│   └── product-endpoints/  cache, transform, app, server
+│   ├── product-endpoints/  cache, transform, app, server
+│   └── demo/               stores (sample network), demo, cli
 ├── out/                    generated theme/SEO files (git-ignored)
 └── reports/                QA and uptime reports (git-ignored)
 ```
